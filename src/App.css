@@ -1,0 +1,84 @@
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  font-family: var(--sans);
+}
+
+.viewer {
+  flex: 1;
+  background: linear-gradient(180deg, #e8ecf1 0%, #c9d2db 100%);
+}
+
+.panel {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 24px;
+  box-sizing: border-box;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.panel h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.panel h2 {
+  font-size: 16px;
+  margin: 24px 0 12px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+}
+
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.option-label {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.option.active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
