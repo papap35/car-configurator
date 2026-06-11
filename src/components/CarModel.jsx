@@ -74,5 +74,3 @@ export default function CarModel({
     </group>
   )
 }
-
-export const WHEEL_OPTIONS = Object.keys(WHEEL_STYLES)

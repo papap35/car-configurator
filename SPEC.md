@@ -34,10 +34,11 @@
 ### 2. 車型列表頁與路由
 **目標**：從單頁配置器擴充為「選車廠 → 選車型 → 進入配置頁」的完整流程
 
-- [ ] 導入 `react-router-dom`
-- [ ] 首頁：車廠列表
-- [ ] 車廠頁：該車廠所有車型卡片（縮圖、名稱、起始價格）
-- [ ] 配置頁：目前的3D配置器（依路由參數載入對應車型資料）
+- [x] 導入 `react-router-dom`
+- [x] 首頁：車廠列表（[HomePage.jsx](src/pages/HomePage.jsx)）
+- [x] 車廠頁：該車廠所有車型卡片（名稱、分類、起始價格，[BrandPage.jsx](src/pages/BrandPage.jsx)）
+- [x] 配置頁：3D配置器依路由參數 `/configurator/:brandId/:modelId` 載入對應車型資料（[ConfiguratorPage.jsx](src/pages/ConfiguratorPage.jsx)）
+- [ ] 卡片縮圖（目前為純文字卡片，待補圖片或3D縮圖）
 - [ ] 車型比較頁：可勾選多台車型並排比較規格
 
 ### 3. 後端與資料管理
