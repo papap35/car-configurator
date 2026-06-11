@@ -6,8 +6,23 @@
 }
 
 .viewer {
+  position: relative;
   flex: 1;
   background: linear-gradient(180deg, #e8ecf1 0%, #c9d2db 100%);
+}
+
+.model-toggle {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  font-size: 13px;
 }
 
 .panel {

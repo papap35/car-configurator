@@ -15,12 +15,17 @@
 ### 1. 真實 3D 模型（優先）
 **目標**：用真實車輛GLB模型取代示意幾何體
 
-- [ ] 評估3D模型來源：
+- [x] 技術驗證（POC）：[CarModelGLB.jsx](src/components/CarModelGLB.jsx) 已示範
+  - 用 `useGLTF` 載入Three.js官方範例的 `ferrari.glb`（外部CDN，僅供技術驗證，正式環境需替換）
+  - `<Suspense>` 處理載入中狀態
+  - 依材質名稱（含 `body`/`main`/`paint`）動態複製並替換車身材質顏色
+  - 主畫面右上角「切換到真實模型 Demo」按鈕可切換示意模型/真實模型
+  - **待確認**：`yarn dev` 實際執行後需確認 ferrari.glb 的材質命名是否真的包含 `body`/`rim` 等關鍵字，若無則需調整比對邏輯或改印出材質名稱清單輔助對應
+- [ ] 評估正式模型來源：
   - 免費素材（Sketchfab CC授權）先驗證技術流程
   - 自行建模（Blender）：車身、輪框、內裝分開成獨立mesh
   - 取得車廠官方授權模型（長期目標，需洽談）
-- [ ] 模型載入：使用 `@react-three/drei` 的 `useGLTF`，搭配 `<Suspense>` 處理載入中狀態
-- [ ] 換色機制：車身材質需設計成可動態替換 `color`/`map`，不可整模型重載
+- [ ] 模型資源改為自架（避免依賴外部CDN），規劃存放路徑（如 `public/models/`）
 - [ ] 換配件機制（輪框等）：
   - 方案A：每種輪框做成獨立GLB，動態載入並對齊到輪軸座標
   - 方案B：同一模型內預放多組輪框mesh，用 `visible` 切換
