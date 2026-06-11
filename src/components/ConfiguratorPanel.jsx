@@ -1,6 +1,9 @@
-import { CAR } from '../data/carData'
+import { BRANDS } from '../data/brands'
 
 export default function ConfiguratorPanel({
+  brand,
+  model,
+  onModelSelect,
   selectedColorId,
   onColorChange,
   selectedWheelId,
@@ -9,13 +12,40 @@ export default function ConfiguratorPanel({
 }) {
   return (
     <div className="panel">
-      <h1>{CAR.name}</h1>
+      <div className="selectors">
+        <select
+          value={brand.id}
+          onChange={(e) => {
+            const nextBrand = BRANDS.find((b) => b.id === e.target.value)
+            onModelSelect(nextBrand.id, nextBrand.models[0].id)
+          }}
+        >
+          {BRANDS.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+        <select
+          value={model.id}
+          onChange={(e) => onModelSelect(brand.id, e.target.value)}
+        >
+          {brand.models.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <h1>{model.name}</h1>
+      <p className="category">{model.category}</p>
       <p className="price">NT$ {totalPrice.toLocaleString()}</p>
 
       <section>
         <h2>外觀顏色</h2>
         <div className="swatches">
-          {CAR.colors.map((color) => (
+          {model.colors.map((color) => (
             <button
               key={color.id}
               className={`swatch ${selectedColorId === color.id ? 'active' : ''}`}
@@ -26,14 +56,14 @@ export default function ConfiguratorPanel({
           ))}
         </div>
         <p className="option-label">
-          {CAR.colors.find((c) => c.id === selectedColorId)?.label}
+          {model.colors.find((c) => c.id === selectedColorId)?.label}
         </p>
       </section>
 
       <section>
         <h2>輪框</h2>
         <div className="options-list">
-          {CAR.wheels.map((wheel) => (
+          {model.wheels.map((wheel) => (
             <button
               key={wheel.id}
               className={`option ${selectedWheelId === wheel.id ? 'active' : ''}`}
@@ -44,6 +74,20 @@ export default function ConfiguratorPanel({
             </button>
           ))}
         </div>
+      </section>
+
+      <section>
+        <h2>規格</h2>
+        <table className="specs">
+          <tbody>
+            {Object.entries(model.specs).map(([key, value]) => (
+              <tr key={key}>
+                <th>{key}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     </div>
   )

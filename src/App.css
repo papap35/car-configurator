@@ -20,9 +20,31 @@
   text-align: left;
 }
 
+.selectors {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.selectors select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
+}
+
 .panel h1 {
   font-size: 28px;
+  margin: 0 0 4px;
+}
+
+.category {
   margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text);
 }
 
 .panel h2 {
@@ -81,4 +103,27 @@
 .option.active {
   border-color: var(--accent);
   background: var(--accent-bg);
+}
+
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.specs th,
+.specs td {
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.specs th {
+  color: var(--text);
+  font-weight: 400;
+  width: 40%;
+}
+
+.specs td {
+  color: var(--text-h);
 }

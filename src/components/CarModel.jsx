@@ -24,7 +24,12 @@ function Wheel({ position, style }) {
   )
 }
 
-export default function CarModel({ bodyColor, wheelStyle, autoRotate = true }) {
+export default function CarModel({
+  bodyColor,
+  wheelStyle,
+  dimensions = { length: 1, width: 1, height: 1 },
+  autoRotate = true,
+}) {
   const groupRef = useRef()
 
   useFrame((_, delta) => {
@@ -33,29 +38,31 @@ export default function CarModel({ bodyColor, wheelStyle, autoRotate = true }) {
     }
   })
 
+  const { length, width, height } = dimensions
+
   const wheelPositions = [
-    [-1.1, -0.3, 1.1],
-    [1.1, -0.3, 1.1],
-    [-1.1, -0.3, -1.1],
-    [1.1, -0.3, -1.1],
+    [-1.1 * width, -0.3, 1.1 * length],
+    [1.1 * width, -0.3, 1.1 * length],
+    [-1.1 * width, -0.3, -1.1 * length],
+    [1.1 * width, -0.3, -1.1 * length],
   ]
 
   return (
     <group ref={groupRef} position={[0, 0.4, 0]}>
       {/* 車身下半部 */}
-      <mesh castShadow position={[0, 0, 0]}>
+      <mesh castShadow position={[0, 0, 0]} scale={[width, height, length]}>
         <boxGeometry args={[2.4, 0.7, 4.2]} />
         <meshStandardMaterial color={bodyColor} metalness={0.5} roughness={0.3} />
       </mesh>
 
       {/* 車頂/座艙 */}
-      <mesh castShadow position={[0, 0.55, -0.3]}>
+      <mesh castShadow position={[0, 0.55 * height, -0.3 * length]} scale={[width, height, length]}>
         <boxGeometry args={[2, 0.6, 2.4]} />
         <meshStandardMaterial color={bodyColor} metalness={0.5} roughness={0.3} />
       </mesh>
 
       {/* 車窗 */}
-      <mesh position={[0, 0.6, -0.3]}>
+      <mesh position={[0, 0.6 * height, -0.3 * length]} scale={[width, height, length]}>
         <boxGeometry args={[2.02, 0.45, 2.2]} />
         <meshStandardMaterial color="#1a2733" metalness={0.2} roughness={0.1} />
       </mesh>

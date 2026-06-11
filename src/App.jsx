@@ -3,16 +3,28 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Environment, ContactShadows } from '@react-three/drei'
 import CarModel from './components/CarModel'
 import ConfiguratorPanel from './components/ConfiguratorPanel'
-import { CAR } from './data/carData'
+import { BRANDS, findModel } from './data/brands'
 import './App.css'
 
 function App() {
-  const [selectedColor, setSelectedColor] = useState(CAR.colors[0])
-  const [selectedWheel, setSelectedWheel] = useState(CAR.wheels[0])
+  const [brandId, setBrandId] = useState(BRANDS[0].id)
+  const [modelId, setModelId] = useState(BRANDS[0].models[0].id)
+  const { brand, model } = findModel(brandId, modelId)
+
+  const [selectedColor, setSelectedColor] = useState(model.colors[0])
+  const [selectedWheel, setSelectedWheel] = useState(model.wheels[0])
+
+  const handleModelSelect = (nextBrandId, nextModelId) => {
+    const { model: nextModel } = findModel(nextBrandId, nextModelId)
+    setBrandId(nextBrandId)
+    setModelId(nextModelId)
+    setSelectedColor(nextModel.colors[0])
+    setSelectedWheel(nextModel.wheels[0])
+  }
 
   const totalPrice = useMemo(
-    () => CAR.basePrice + selectedColor.price + selectedWheel.price,
-    [selectedColor, selectedWheel]
+    () => model.basePrice + selectedColor.price + selectedWheel.price,
+    [model, selectedColor, selectedWheel]
   )
 
   return (
@@ -27,7 +39,11 @@ function App() {
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
           />
-          <CarModel bodyColor={selectedColor.hex} wheelStyle={selectedWheel.id} />
+          <CarModel
+            bodyColor={selectedColor.hex}
+            wheelStyle={selectedWheel.id}
+            dimensions={model.dimensions}
+          />
           <ContactShadows position={[0, -0.4, 0]} opacity={0.5} scale={10} blur={2} />
           <Environment preset="city" />
           <OrbitControls enablePan={false} minDistance={3} maxDistance={10} />
@@ -35,6 +51,9 @@ function App() {
       </div>
 
       <ConfiguratorPanel
+        brand={brand}
+        model={model}
+        onModelSelect={handleModelSelect}
         selectedColorId={selectedColor.id}
         onColorChange={setSelectedColor}
         selectedWheelId={selectedWheel.id}
