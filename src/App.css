@@ -64,6 +64,12 @@
   box-shadow: var(--shadow);
 }
 
+.card-link {
+  display: block;
+  color: var(--text-h);
+  text-decoration: none;
+}
+
 .card h2 {
   margin: 0 0 8px;
 }
@@ -77,6 +83,92 @@
 .card-price {
   font-weight: 600;
   color: var(--accent);
+}
+
+.compare-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.compare-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+.compare-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.compare-clear {
+  border: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.compare-table-wrapper {
+  overflow-x: auto;
+}
+
+.compare-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.compare-table thead th {
+  background: var(--code-bg);
+}
+
+.compare-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compare-head span {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.compare-remove {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
 }
 
 .viewer {

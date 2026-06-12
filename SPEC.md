@@ -39,7 +39,7 @@
 - [x] 車廠頁：該車廠所有車型卡片（名稱、分類、起始價格，[BrandPage.jsx](src/pages/BrandPage.jsx)）
 - [x] 配置頁：3D配置器依路由參數 `/configurator/:brandId/:modelId` 載入對應車型資料（[ConfiguratorPage.jsx](src/pages/ConfiguratorPage.jsx)）
 - [ ] 卡片縮圖（目前為純文字卡片，待補圖片或3D縮圖）
-- [ ] 車型比較頁：可勾選多台車型並排比較規格
+- [x] 車型比較頁：可在車廠頁勾選「加入比較」（最多4款，跨車廠），於 `/compare` 並排比較規格、顏色/輪框選項數、起始價格（[ComparePage.jsx](src/pages/ComparePage.jsx)、[CompareContext.jsx](src/context/CompareContext.jsx)），選擇狀態存於 localStorage
 
 ### 3. 後端與資料管理
 **目標**：車型/規格/3D資源不再寫死在前端程式碼
