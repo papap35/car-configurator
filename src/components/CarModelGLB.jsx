@@ -1,11 +1,22 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, Center } from '@react-three/drei'
 import * as THREE from 'three'
 
-// Three.js 官方範例素材，用於驗證「真實GLB模型 + 即時換色」的技術流程。
-// 正式上線前需替換成有合法授權的車輛模型。
-const CAR_MODEL_URL = 'https://threejs.org/examples/models/gltf/ferrari.glb'
+// "Car Concept" by Darmstadt Graphics Group GmbH (CC BY 4.0)
+// https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+// 用於驗證「真實GLB模型 + 即時換色」的技術流程。正式上線前需替換成有合法授權的車輛模型，
+// 若繼續使用此素材則需保留 CC BY 4.0 標示（見 ConfiguratorPage 頁尾）。
+const CAR_MODEL_URL = '/models/CarConcept.glb'
+
+// "Paint 1" / "Paint 2" 材質涵蓋車身的兩種烤漆分區；輪框使用 "Rim1"/"Rim2"
+function isBodyPaintMaterial(name) {
+  return name.includes('paint')
+}
+
+function isRimMaterial(name) {
+  return name.includes('rim')
+}
 
 export default function CarModelGLB({ bodyColor, wheelColor, autoRotate = true }) {
   const { scene } = useGLTF(CAR_MODEL_URL)
@@ -23,8 +34,8 @@ export default function CarModelGLB({ bodyColor, wheelColor, autoRotate = true }
       if (!obj.isMesh || !obj.material) return
 
       const name = obj.material.name?.toLowerCase() ?? ''
-      const isBody = name.includes('body') || name.includes('main') || name.includes('paint')
-      const isWheel = name.includes('rim') || name.includes('wheel')
+      const isBody = isBodyPaintMaterial(name)
+      const isWheel = isRimMaterial(name)
 
       if ((isBody && bodyColor) || (isWheel && wheelColor)) {
         if (!obj.userData.clonedMaterial) {
@@ -38,7 +49,9 @@ export default function CarModelGLB({ bodyColor, wheelColor, autoRotate = true }
 
   return (
     <group ref={groupRef}>
-      <primitive object={cloned} scale={0.9} position={[0, -0.4, 0]} />
+      <Center>
+        <primitive object={cloned} scale={1.2} />
+      </Center>
     </group>
   )
 }

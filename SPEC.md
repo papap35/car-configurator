@@ -16,20 +16,19 @@
 **目標**：用真實車輛GLB模型取代示意幾何體
 
 - [x] 技術驗證（POC）：[CarModelGLB.jsx](src/components/CarModelGLB.jsx) 已示範
-  - 用 `useGLTF` 載入Three.js官方範例的 `ferrari.glb`（外部CDN，僅供技術驗證，正式環境需替換）
-  - `<Suspense>` 處理載入中狀態
-  - 依材質名稱（含 `body`/`main`/`paint`）動態複製並替換車身材質顏色
-  - 主畫面右上角「切換到真實模型 Demo」按鈕可切換示意模型/真實模型
-  - **待確認**：`yarn dev` 實際執行後需確認 ferrari.glb 的材質命名是否真的包含 `body`/`rim` 等關鍵字，若無則需調整比對邏輯或改印出材質名稱清單輔助對應
-- [ ] 評估正式模型來源：
-  - 免費素材（Sketchfab CC授權）先驗證技術流程
+  - 改用自架模型 `public/models/CarConcept.glb`（"Car Concept" by Darmstadt Graphics Group GmbH, CC BY 4.0，授權檔見 [CarConcept-LICENSE.md](public/models/CarConcept-LICENSE.md)），不再依賴外部CDN
+  - `<Suspense>` 處理載入中狀態，`<Center>`（drei）自動置中模型
+  - 依材質名稱 `Paint 1/2 *` 動態複製並替換車身顏色、`Rim1/2` 替換輪框顏色
+  - 主畫面右上角「切換到真實模型 Demo」按鈕可切換示意模型/真實模型，畫面左下角顯示CC BY授權標示
+  - **已知限制**：模型檔案約12MB，正式環境需做模型壓縮（見下方效能優化項）；目前只有一款車型，4個demo車型共用同一個模型
+- [ ] 評估正式模型來源（多車型）：
+  - Poly Pizza / Sketchfab CC0低多邊形車輛包，鋪滿4個demo車型讓「選車型→外觀不同」成立
   - 自行建模（Blender）：車身、輪框、內裝分開成獨立mesh
   - 取得車廠官方授權模型（長期目標，需洽談）
-- [ ] 模型資源改為自架（避免依賴外部CDN），規劃存放路徑（如 `public/models/`）
 - [ ] 換配件機制（輪框等）：
   - 方案A：每種輪框做成獨立GLB，動態載入並對齊到輪軸座標
   - 方案B：同一模型內預放多組輪框mesh，用 `visible` 切換
-- [ ] 效能優化：模型壓縮（Draco/Meshopt）、依裝置調整貼圖解析度、行動裝置降級方案
+- [ ] 效能優化：模型壓縮（Draco/Meshopt，CarConcept.glb目前12MB過大）、依裝置調整貼圖解析度、行動裝置降級方案
 
 ### 2. 車型列表頁與路由
 **目標**：從單頁配置器擴充為「選車廠 → 選車型 → 進入配置頁」的完整流程

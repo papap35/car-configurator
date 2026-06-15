@@ -7,6 +7,12 @@ import CarModelGLB from '../components/CarModelGLB'
 import ConfiguratorPanel from '../components/ConfiguratorPanel'
 import { findModel } from '../data/brands'
 
+const WHEEL_COLORS = {
+  standard: '#222222',
+  sport: '#111111',
+  chrome: '#cfcfcf',
+}
+
 function ConfiguratorView({ brand, model, onModelSelect }) {
   const [useRealModel, setUseRealModel] = useState(false)
   const [selectedColor, setSelectedColor] = useState(model.colors[0])
@@ -38,7 +44,10 @@ function ConfiguratorView({ brand, model, onModelSelect }) {
           />
           <Suspense fallback={null}>
             {useRealModel ? (
-              <CarModelGLB bodyColor={selectedColor.hex} />
+              <CarModelGLB
+                bodyColor={selectedColor.hex}
+                wheelColor={WHEEL_COLORS[selectedWheel.id]}
+              />
             ) : (
               <CarModel
                 bodyColor={selectedColor.hex}
@@ -51,6 +60,11 @@ function ConfiguratorView({ brand, model, onModelSelect }) {
           <Environment preset="city" />
           <OrbitControls enablePan={false} minDistance={3} maxDistance={10} />
         </Canvas>
+        {useRealModel && (
+          <p className="model-attribution">
+            3D模型："Car Concept" by Darmstadt Graphics Group GmbH，授權 CC BY 4.0
+          </p>
+        )}
       </div>
 
       <ConfiguratorPanel
