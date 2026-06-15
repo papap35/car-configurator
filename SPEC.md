@@ -1,79 +1,137 @@
-# Car Configurator - 後續開發規格
+# SPEC.md — Car Configurator 功能規格與路線圖
 
-## 現況
+## 現有功能盤點
 
-已完成：
-- Vite + React + Three.js (React Three Fiber + drei) 基礎架構
-- 多車廠/車型資料結構（[src/data/brands.js](src/data/brands.js)）：每個車型有 `specs`、`colors`、`wheels`、`dimensions`
-- 示意3D車型（程序化幾何體組成），支援即時換色、換輪框、依車型比例縮放
-- 配置面板：車廠/車型選單、顏色選擇、輪框選配、規格表、即時價格試算
-
----
-
-## 待辦項目
-
-### 1. 真實 3D 模型（優先）
-**目標**：用真實車輛GLB模型取代示意幾何體
-
-- [x] 技術驗證（POC）：[CarModelGLB.jsx](src/components/CarModelGLB.jsx) 已示範
-  - 改用自架模型 `public/models/CarConcept.glb`（"Car Concept" by Darmstadt Graphics Group GmbH, CC BY 4.0，授權檔見 [CarConcept-LICENSE.md](public/models/CarConcept-LICENSE.md)），不再依賴外部CDN
-  - `<Suspense>` 處理載入中狀態，`<Center>`（drei）自動置中模型
-  - 依材質名稱 `Paint 1/2 *` 動態複製並替換車身顏色、`Rim1/2` 替換輪框顏色
-  - 主畫面右上角「切換到真實模型 Demo」按鈕可切換示意模型/真實模型，畫面左下角顯示CC BY授權標示
-  - **已知限制**：模型檔案約12MB，正式環境需做模型壓縮（見下方效能優化項）；目前只有一款車型，4個demo車型共用同一個模型
-- [ ] 評估正式模型來源（多車型）：
-  - Poly Pizza / Sketchfab CC0低多邊形車輛包，鋪滿4個demo車型讓「選車型→外觀不同」成立
-  - 自行建模（Blender）：車身、輪框、內裝分開成獨立mesh
-  - 取得車廠官方授權模型（長期目標，需洽談）
-- [ ] 換配件機制（輪框等）：
-  - 方案A：每種輪框做成獨立GLB，動態載入並對齊到輪軸座標
-  - 方案B：同一模型內預放多組輪框mesh，用 `visible` 切換
-- [ ] 效能優化：模型壓縮（Draco/Meshopt，CarConcept.glb目前12MB過大）、依裝置調整貼圖解析度、行動裝置降級方案
-
-### 2. 車型列表頁與路由
-**目標**：從單頁配置器擴充為「選車廠 → 選車型 → 進入配置頁」的完整流程
-
-- [x] 導入 `react-router-dom`
-- [x] 首頁：車廠列表（[HomePage.jsx](src/pages/HomePage.jsx)）
-- [x] 車廠頁：該車廠所有車型卡片（名稱、分類、起始價格，[BrandPage.jsx](src/pages/BrandPage.jsx)）
-- [x] 配置頁：3D配置器依路由參數 `/configurator/:brandId/:modelId` 載入對應車型資料（[ConfiguratorPage.jsx](src/pages/ConfiguratorPage.jsx)）
-- [ ] 卡片縮圖（目前為純文字卡片，待補圖片或3D縮圖）
-- [x] 車型比較頁：可在車廠頁勾選「加入比較」（最多4款，跨車廠），於 `/compare` 並排比較規格、顏色/輪框選項數、起始價格（[ComparePage.jsx](src/pages/ComparePage.jsx)、[CompareContext.jsx](src/context/CompareContext.jsx)），選擇狀態存於 localStorage
-
-### 3. 後端與資料管理
-**目標**：車型/規格/3D資源不再寫死在前端程式碼
-
-- [ ] 後端API（Node.js/Express 或其他）：
-  - `GET /api/brands`
-  - `GET /api/brands/:brandId/models`
-  - `GET /api/models/:modelId`（含specs、colors、wheels、3D模型URL）
-- [ ] 資料庫設計（PostgreSQL/MongoDB）：車廠、車型、年式、選配項目、價格
-- [ ] 3D資源儲存：S3（或同等服務）+ CDN，前端改為動態抓取模型URL
-- [ ] 後台CMS：供管理者新增/編輯車型資料、上傳3D模型與貼圖、管理選配與價格
-
-### 4. 使用者功能
-- [ ] 收藏/我的清單（localStorage 或登入後雲端同步）
-- [ ] 配置結果匯出（估價單 PDF）
-- [ ] 詢價/預約試駕表單（串接經銷商，需設計通知流程）
-- [ ] 使用者帳號系統（儲存個人配置紀錄）
-
-### 5. 響應式與行動裝置體驗
-- [ ] 手機版面：3D檢視器與配置面板改為上下排列或可收合
-- [ ] 觸控操作：3D旋轉/縮放手勢優化
-- [ ] 3D效能：行動裝置自動降低模型細節層級（LOD）
-
-### 6. 法律與授權（需提早確認，影響整體規劃）
-- [ ] 車廠Logo、車型外觀、規格資料的著作權/商標使用授權
-- [ ] 3D模型授權來源確認
-- [ ] 建議：先以1-2個品牌/車型完成完整流程驗證（含3D與選配），再決定是否擴大規模
+| 模組 | 已完成 |
+|---|---|
+| 基礎架構 | Vite + React 19 + Three.js（React Three Fiber + drei），yarn |
+| 資料結構 | 多車廠/車型資料（[src/data/brands.js](src/data/brands.js)），每個車型有 `specs`、`colors`、`wheels`、`dimensions`、`basePrice` |
+| 示意 3D | 程序化幾何體車型（[CarModel.jsx](src/components/CarModel.jsx)），即時換色、換輪框樣式、依車型比例縮放 |
+| 真實 3D POC | 自架 GLB 模型（[CarModelGLB.jsx](src/components/CarModelGLB.jsx) + `public/models/CarConcept.glb`），依材質名稱動態換色 |
+| 路由與頁面 | 首頁/車廠頁/配置頁（[HomePage.jsx](src/pages/HomePage.jsx)、[BrandPage.jsx](src/pages/BrandPage.jsx)、[ConfiguratorPage.jsx](src/pages/ConfiguratorPage.jsx)） |
+| 比較功能 | 跨車廠比較（[ComparePage.jsx](src/pages/ComparePage.jsx) + [CompareContext.jsx](src/context/CompareContext.jsx)），狀態存於 localStorage |
 
 ---
 
-## 建議優先順序
+## 待開發功能規格
 
-1. 真實3D模型技術驗證（換色/換配件流程，用免費素材）
-2. 車型列表頁與路由（產品架構成形）
-3. 後端API + 資料庫（資料不再寫死）
-4. 後台CMS
-5. 使用者功能、響應式優化
-6. 法律授權確認（應與第1項並行儘早進行）
+### P0 — 核心價值主張的阻斷項（必做，理由：不解決則「選車型賞車」與正式上線都無法成立）
+
+#### 1. 法律與授權確認 `[ ]`
+**背景**：目前 3D 模型、車型外觀、車廠 Logo、規格資料均為 demo 素材（CC BY 4.0 或自編資料）。正式上線前若未確認授權來源，整個產品的素材基礎都可能需要重做。
+
+**功能規格**：
+- 確認車廠 Logo、車型外觀、規格資料的著作權/商標使用授權範圍
+- 確認 3D 模型素材正式授權來源（demo 素材 vs 採購/自建模型）
+- 建議先以 1-2 個品牌/車型完成完整流程驗證（含 3D 與選配），再決定是否擴大規模
+
+---
+
+#### 2. 多車型 3D 模型差異化 `[ ]`
+**背景**：目前無論示意模型或真實 GLB 模型，4 個 demo 車型外觀完全相同（僅有 `dimensions` 縮放差異），「選車型 → 看到不同的車」這個核心價值主張尚未成立。
+
+**功能規格**：
+- 評估 Poly Pizza / Sketchfab 上的 CC0 低多邊形車輛包，為 4 個 demo 車型各配一個外觀不同的 GLB
+- 在 [src/data/brands.js](src/data/brands.js) 每個 model 新增 `modelUrl` 欄位
+- [CarModelGLB.jsx](src/components/CarModelGLB.jsx) 改為依 `modelUrl` 動態載入對應模型，而非固定載入 `CarConcept.glb`
+- 各模型材質名稱不一定相同，需要為每個模型建立材質名稱對照表（body/wheel）
+
+---
+
+### P1 — 提升核心 3D 賞車體驗的進階功能
+
+#### 3. 換配件機制（輪框）`[ ]`
+**背景**：目前 GLB 真實模型 demo 只能換車身顏色，無法換輪框樣式；配置面板上的「輪框選配」對真實模型 demo 沒有視覺效果，功能不完整。
+
+**功能規格**：
+- 方案 A：每種輪框做成獨立 GLB，動態載入並對齊到輪軸座標
+- 方案 B：同一模型內預放多組輪框 mesh，用 `visible` 屬性切換
+- 與第 2 項（多車型模型）一併規劃素材來源，避免重複找模型
+
+---
+
+#### 4. 3D 模型效能優化 `[ ]`
+**背景**：`CarConcept.glb` 約 12MB，正式環境載入時間過長，行動裝置可能無法流暢顯示，且第 2 項會引入更多模型檔案，問題會放大。
+
+**功能規格**：
+- 使用 `gltf-transform`（或同類工具）做 Draco/Meshopt 壓縮
+- 依裝置調整貼圖解析度
+- 行動裝置降級方案（簡化模型或靜態圖片 fallback）
+
+---
+
+#### 5. 車型列表卡片縮圖 `[ ]`
+**背景**：目前首頁與車廠頁的車型卡片只有純文字，缺少視覺辨識度，使用者難以快速比較外觀。
+
+**功能規格**：
+- 為每個車型補上縮圖（可用 3D 模型截圖，或廠商提供的圖片）
+- [HomePage.jsx](src/pages/HomePage.jsx) / [BrandPage.jsx](src/pages/BrandPage.jsx) 卡片加入圖片區塊與對應樣式（`App.css` `.card`）
+
+---
+
+### P2 — 響應式與行動裝置體驗
+
+#### 6. 響應式版面與觸控優化 `[ ]`
+**背景**：目前 `.app` 採左右並排（3D 檢視器 + 配置面板），小螢幕會擠壓變形，且 3D 操作手勢未針對觸控優化。
+
+**功能規格**：
+- 手機版面改為上下排列或可收合面板（[App.css](src/App.css) 的 `.app`、`.viewer`、`.panel`）
+- `OrbitControls` 觸控手勢（旋轉/縮放）調整與測試
+- 針對常見手機寬度（375px/414px）做版面測試
+
+---
+
+### P3 — 資料管理基礎建設
+
+#### 7. 後端 API 與資料庫 `[ ]`
+**背景**：車型/規格/3D 資源目前全部寫死在 [src/data/brands.js](src/data/brands.js)，每次新增車型都需要改程式碼並重新部署，無法交給非工程人員維護。
+
+**功能規格**：
+- `GET /api/brands`
+- `GET /api/brands/:brandId/models`
+- `GET /api/models/:modelId`（含 `specs`、`colors`、`wheels`、3D 模型 URL）
+- 資料庫（PostgreSQL/MongoDB）儲存車廠、車型、年式、選配項目、價格
+- 3D 資源改放 S3（或同等服務）+ CDN，前端動態抓取模型 URL
+
+---
+
+#### 8. 後台 CMS `[ ]`
+**背景**：依賴第 7 項 API 完成後，才能讓非工程人員管理車型資料、上傳 3D 模型。
+
+**功能規格**：
+- 新增/編輯車型資料
+- 上傳 3D 模型與貼圖
+- 管理選配項目與價格
+
+---
+
+### P4 — 差異化 / 依賴外部資源的使用者功能
+
+#### 9. 使用者帳號與收藏 `[ ]`
+**背景**：目前比較清單只存在單一瀏覽器的 localStorage（[CompareContext.jsx](src/context/CompareContext.jsx)），無法跨裝置同步，也無法保存個人配置紀錄。
+
+**功能規格**：
+- 收藏/我的清單功能
+- 使用者帳號系統，儲存個人配置紀錄（依賴第 7 項後端）
+
+---
+
+#### 10. 配置匯出與詢價 `[ ]`
+**背景**：使用者完成配置後目前無法留存結果或進一步行動（詢價、預約試駕）。
+
+**功能規格**：
+- 配置結果匯出為估價單 PDF
+- 詢價/預約試駕表單，需設計通知流程並串接經銷商（外部依賴，資料來源待確認）
+
+---
+
+## 技術債與基礎強化
+
+- **測試覆蓋率**：專案目前沒有任何測試框架或測試檔案。優先補上 [src/data/brands.js](src/data/brands.js) 等純函式（如 `findModel`）的單元測試，建議導入 Vitest + React Testing Library。
+- **Lint 門檻**：每次 PR 前必須通過 `yarn lint`（已知規則：`react-hooks`、`react-refresh/only-export-components`）。
+
+---
+
+## 優先開發路徑建議
+
+1 與 2（法律授權確認、多車型 3D 差異化）建議並行進行 → 3（換配件機制）→ 4（模型效能優化）→ 5（卡片縮圖）→ 6（響應式）→ 7 → 8（後端 API / CMS）→ 9 → 10（帳號 / 匯出與詢價）
