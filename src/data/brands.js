@@ -13,6 +13,8 @@ export const BRANDS = [
         category: '中型轎車',
         basePrice: 800000,
         dimensions: { length: 1, width: 1, height: 1 },
+        modelUrl: '/models/CarConcept.glb',
+        modelAttribution: '3D模型："Car Concept" by Darmstadt Graphics Group GmbH，授權 CC BY 4.0',
         specs: {
           引擎: '1.5L 渦輪增壓',
           最大馬力: '177 hp',
@@ -40,6 +42,8 @@ export const BRANDS = [
         category: '中型休旅',
         basePrice: 1100000,
         dimensions: { length: 1.1, width: 1.05, height: 1.3 },
+        modelUrl: '/models/CarConcept.glb',
+        modelAttribution: '3D模型："Car Concept" by Darmstadt Graphics Group GmbH，授權 CC BY 4.0',
         specs: {
           引擎: '2.0L 渦輪增壓',
           最大馬力: '238 hp',
@@ -73,6 +77,8 @@ export const BRANDS = [
         category: '電動掀背',
         basePrice: 950000,
         dimensions: { length: 0.9, width: 0.95, height: 1.05 },
+        modelUrl: '/models/ToyCar.glb',
+        modelAttribution: '3D模型："Toy Car" by Guido Odendahl / Eric Chadwick，授權 CC0 1.0',
         specs: {
           馬達: '單馬達 後驅',
           最大馬力: '204 hp',
@@ -100,6 +106,8 @@ export const BRANDS = [
         category: '電動休旅',
         basePrice: 1450000,
         dimensions: { length: 1.15, width: 1.1, height: 1.35 },
+        modelUrl: '/models/ToyCar.glb',
+        modelAttribution: '3D模型："Toy Car" by Guido Odendahl / Eric Chadwick，授權 CC0 1.0',
         specs: {
           馬達: '雙馬達 四驅',
           最大馬力: '340 hp',

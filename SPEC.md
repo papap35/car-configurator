@@ -27,14 +27,19 @@
 
 ---
 
-#### 2. 多車型 3D 模型差異化 `[ ]`
+#### 2. 多車型 3D 模型差異化 `[~]`
 **背景**：目前無論示意模型或真實 GLB 模型，4 個 demo 車型外觀完全相同（僅有 `dimensions` 縮放差異），「選車型 → 看到不同的車」這個核心價值主張尚未成立。
 
-**功能規格**：
-- 評估 Poly Pizza / Sketchfab 上的 CC0 低多邊形車輛包，為 4 個 demo 車型各配一個外觀不同的 GLB
-- 在 [src/data/brands.js](src/data/brands.js) 每個 model 新增 `modelUrl` 欄位
-- [CarModelGLB.jsx](src/components/CarModelGLB.jsx) 改為依 `modelUrl` 動態載入對應模型，而非固定載入 `CarConcept.glb`
-- 各模型材質名稱不一定相同，需要為每個模型建立材質名稱對照表（body/wheel）
+**完成部分**：
+- [src/data/brands.js](src/data/brands.js) 每個 model 新增 `modelUrl`（GLB 路徑）與 `modelAttribution`（授權標示文字）欄位
+- [CarModelGLB.jsx](src/components/CarModelGLB.jsx) 改為依 `modelUrl` 動態載入模型（`useGLTF(modelUrl)`），並依 `MODEL_MATERIAL_MAP` 對照表判斷各模型的車身烤漆/輪框材質
+- 不同模型原始比例差異很大，改為依模型 bounding box 自動正規化縮放（`TARGET_SIZE`），避免切換模型時大小跳動
+- 新增第二個模型素材 `public/models/ToyCar.glb`（CC0 1.0，[ToyCar-LICENSE.md](public/models/ToyCar-LICENSE.md)），目前 2/4 車型（Demo Motors）沿用 `CarConcept.glb`、另 2/4 車型（Volt EV）改用 `ToyCar.glb`，已有 2 種外觀差異
+
+**剩餘工作**（受限於本環境僅能存取 github.com，Poly Pizza / Sketchfab / Kenney 等素材站均無法連線）：
+- 受限於受信任素材來源（目前只找到 KhronosGroup glTF-Sample-Assets 內的 CarConcept/ToyCar 兩種合適模型），尚未做到 4 車型各自外觀皆不同
+- `ToyCar.glb` 沒有獨立的輪框材質（`isWheel` 恆回傳 `false`），EV Hatch / EV SUV 切換輪框目前對真實模型無視覺效果（與第 3 項換配件機制待辦重疊）
+- 待找到/採購更多合適素材後，可直接擴充 `MODEL_MATERIAL_MAP` 並更新對應 model 的 `modelUrl`
 
 ---
 

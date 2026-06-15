@@ -45,6 +45,7 @@ function ConfiguratorView({ brand, model, onModelSelect }) {
           <Suspense fallback={null}>
             {useRealModel ? (
               <CarModelGLB
+                modelUrl={model.modelUrl}
                 bodyColor={selectedColor.hex}
                 wheelColor={WHEEL_COLORS[selectedWheel.id]}
               />
@@ -60,10 +61,8 @@ function ConfiguratorView({ brand, model, onModelSelect }) {
           <Environment preset="city" />
           <OrbitControls enablePan={false} minDistance={3} maxDistance={10} />
         </Canvas>
-        {useRealModel && (
-          <p className="model-attribution">
-            3D模型："Car Concept" by Darmstadt Graphics Group GmbH，授權 CC BY 4.0
-          </p>
+        {useRealModel && model.modelAttribution && (
+          <p className="model-attribution">{model.modelAttribution}</p>
         )}
       </div>
 
