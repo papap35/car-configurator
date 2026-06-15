@@ -212,6 +212,38 @@
   text-align: left;
 }
 
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .viewer {
+    flex: none;
+    height: 60vh;
+    min-height: 320px;
+    touch-action: none;
+  }
+
+  .panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    overflow-y: visible;
+  }
+
+  .compare-bar {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 .selectors {
   display: flex;
   gap: 8px;
